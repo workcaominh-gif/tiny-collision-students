@@ -9,12 +9,13 @@ Float16 input, and an app loader that required Float32 rejected them. The work w
 
 ## Demo
 
+![Demo preview](media/demo_preview.gif)
+
+[Full demo video (media/demo.mp4, 34 s)](media/demo.mp4): three Nexar test clips (two collisions at about 8 s, one normal drive), video on top, risk over time below. The red curve is the FastViT-T12 student (7.3 M parameters, `release/pt/fastvit_t12_badas_taught_best.pt`) run on 16-frame windows every 0.125 s, through the same per-frame graph that was exported to Core ML. The grey curve is the BADAS-Open teacher, read from a precomputed series (`results/nexar_demo_series.json`); its weights are not in this repo. The WARNING banner shows when the student is at or above 0.5 (danger 0.9): these are fixed illustration levels, not calibrated thresholds. On these clips the student reaches 0.99 near both collisions and peaks at 0.08 on the normal clip (3 clips; the clips may overlap the Nexar train data the student learned from, unverified). Footage: Nexar Collision Prediction dataset excerpts, cited in the video end card and under Data and licences. This is a Mac render with PyTorch; there is no phone screen recording of these models (none was found) and no on-phone latency was measured (unverified: the app logged per-model milliseconds, but no log with numbers was found). Latency in the chart below is from the Mac, not the phone.
+
 ![latency and size versus official-test mAP](media/latency_size_vs_ap.png)
 
-[media/latency_size_vs_ap.png](media/latency_size_vs_ap.png) (chart made by `scripts/make_chart.py` from `results/students.csv`).
-There is no phone screen recording of these models in this repo: none was found on the machine that holds the results, and no on-phone
-latency was ever measured (unverified: the app logged per-model milliseconds, but no log with numbers was found).
-Latency in the chart is from the Mac, not the phone.
+The chart is made by `scripts/make_chart.py` from `results/students.csv`.
 
 ## Results
 
@@ -101,13 +102,33 @@ flowchart LR
 
 ## How to run
 
+Python 3.11, CPU or Apple MPS (about 20 s per 10 s clip on an M-series Mac).
+
 ```bash
-pip install -r requirements.txt
-python scripts/smoke_test.py                       # synthetic input, no data, no download
+git clone <this repo> && cd tiny-collision-students
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt            # coremltools is only needed for the optional Core ML check below
+
+# 1. weights: download fastvit_t12_badas_taught_best.pt from the GitHub Release of this repo
+mkdir -p release/pt && mv ~/Downloads/fastvit_t12_badas_taught_best.pt release/pt/
+
+# 2. smoke test, no data (expected: "params 7.33 M, torch risk 0.11024" with the checkpoint)
+python scripts/smoke_test.py --ckpt release/pt/fastvit_t12_badas_taught_best.pt
+
+# 3. the demo: student curve + precomputed teacher curve on the three bundled Nexar clips
+python scripts/render_demo.py --ckpt release/pt/fastvit_t12_badas_taught_best.pt \
+    --clip media/clips/clip_00132.mp4 media/clips/clip_00546.mp4 media/clips/clip_01969.mp4 \
+    --out demo.mp4 --gif demo_preview.gif
+# expected output: one line per clip, e.g. "media/clips/clip_00132.mp4 {'FastViT-T12': 0.987, 'BADAS-Open': 0.996}"
+# (maximum risk per clip), then "wrote demo.mp4" and "wrote demo_preview.gif"; demo.mp4 is about 2 MB
+
+# optional, macOS only: compare with a Core ML package (needs the .mlpackage from the Release in release/coreml/)
 python scripts/smoke_test.py --ckpt release/pt/fastvit_t12_badas_taught_best.pt \
-                             --coreml release/coreml/fcw_nb_badas_fp16.mlpackage   # needs the local release/ files
-python scripts/make_chart.py                       # redraws the chart
+                             --coreml release/coreml/fcw_nb_badas_fp16.mlpackage
+python scripts/make_chart.py               # redraws the chart
 ```
+
+Steps 2 and 3 were run with Python 3.11.15 and the pinned torch / timm versions, in an existing venv (not a fresh `pip install`; unverified for a clean install). The Core ML comparison and `make_chart.py` were not re-run for this update.
 
 Training and scoring need data that is not in this repo: the Nexar videos from Hugging Face (accept their licence), frame caches built with
 `src/fcw_student.py`, the teacher checkpoints, and `modeling_finetune.py` from the VideoMAE V2 repository in `src/vendor/`.
