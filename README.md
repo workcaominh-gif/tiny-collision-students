@@ -9,7 +9,11 @@ Float16 input, and an app loader that required Float32 rejected them. The work w
 
 ## Demo
 
-![Demo preview](media/demo_preview.gif)
+<!-- inline-videos -->
+**Full demo video (media/demo.mp4, 34 s)** ([full-quality file](media/demo.mp4))
+
+https://github.com/user-attachments/assets/df548960-55a9-4b7d-92b9-02cab28d2e74
+
 
 [Full demo video (media/demo.mp4, 34 s)](media/demo.mp4): three Nexar test clips (two collisions at about 8 s, one normal drive), video on top, risk over time below. The red curve is the FastViT-T12 student (7.3 M parameters, `release/pt/fastvit_t12_badas_taught_best.pt`) run on 16-frame windows every 0.125 s, through the same per-frame graph that was exported to Core ML. The grey curve is the BADAS-Open teacher, read from a precomputed series (`results/nexar_demo_series.json`); its weights are not in this repo. The WARNING banner shows when the student is at or above 0.5 (danger 0.9): these are fixed illustration levels, not calibrated thresholds. On these clips the student reaches 0.99 near both collisions and peaks at 0.08 on the normal clip (3 clips; the clips may overlap the Nexar train data the student learned from, unverified). Footage: Nexar Collision Prediction dataset excerpts, cited in the video end card and under Data and licences. This is a Mac render with PyTorch; there is no phone screen recording of these models (none was found) and no on-phone latency was measured (unverified: the app logged per-model milliseconds, but no log with numbers was found). Latency in the chart below is from the Mac, not the phone.
 
