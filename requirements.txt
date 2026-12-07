@@ -1,0 +1,14 @@
+# Versions of the local (Mac) environment used for the Core ML export, parity checks and official-test scoring.
+# Training ran on a rented CUDA box whose exact package versions were not recorded (unverified).
+torch==2.15.0
+timm==1.0.31
+coremltools==9.0
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+scikit-learn==1.9.1
+pandas==3.1.2
+# only for the X3D / MoViNet students (vidstudent_train.py):
+pytorchvideo==0.1.5
+# MoViNet: `pip install git+https://github.com/Atze00/MoViNet-pytorch` (licence not checked here)
+# plot only:
+matplotlib

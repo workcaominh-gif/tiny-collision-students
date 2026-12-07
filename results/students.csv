@@ -1,0 +1,9 @@
+model,teacher,params_m,coreml_fp16_bytes,gflops_per_window,mac_latency_ms_cpuAndGPU,official_public_map,official_private_map,publishable
+MoViNet-A2 (16x224),A+ (+BADAS KL on Nexar windows),5.66,5964159,7.4,29.4,0.8043,0.8297,research-only
+X3D-M (16x224; v2 run x3d_u1),A+ (+BADAS KL on Nexar windows),4.286,7179305,9.46,28.8,0.7719,0.8356,research-only
+X3D-M (16x224; v1 run x3d_m),A+ (+BADAS KL on Nexar windows),4.286,7179305,9.46,27.3,0.758,0.847,research-only
+FastViT joint-mid SA12 (16 frames),A+ feature+logit KD,5.261,10055874,41.3,35.3,0.7999,0.8559,research-only
+FastViT-T12 + temporal head (v1),BADAS-Open logits only,7.282,14686287,34.77,37.7,0.8016,0.8638,yes with Nexar citation
+FastViT-SA12 v2 (u1_sa12),A+ feature+logit KD,11.234,22373536,48.43,40.5,0.8192,0.8622,research-only
+A+ ViT-S last 8 frames 224 px (reference),own SSL ViT-S (not a student),21.88,44497406,45.55,29.5,0.9134,0.9013,research-only
+A+ ViT-S last 8 frames 160 px (reference),own SSL ViT-S (not a student),21.88,44347177,21.07,17.6,0.888,0.878,research-only

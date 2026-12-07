@@ -1,0 +1,89 @@
+{
+ "note": "A+ last 8 frames",
+ "model": "aplus8",
+ "precision": "fp16",
+ "package": "fcw_aplus8_fp16.mlpackage",
+ "package_mb": 44.5,
+ "params_M": 21.88,
+ "gflops_per_window_graph": 45.55,
+ "parity_windows": [
+  "test-private_00001_0",
+  "test-private_00509_0",
+  "test-private_01014_0",
+  "test-private_01451_0",
+  "test-private_02036_0",
+  "test-private_02251_0",
+  "test-private_02383_0",
+  "test-private_02513_0",
+  "test-private_02644_0",
+  "test-private_02776_0",
+  "test-private_02908_0",
+  "test-public_00400_0",
+  "test-public_00975_0",
+  "test-public_01481_0",
+  "test-public_01956_0",
+  "test-public_02214_0",
+  "test-public_02361_0",
+  "test-public_02499_0",
+  "test-public_02632_0",
+  "test-public_02767_0"
+ ],
+ "torch_risk": [],
+ "units": {
+  "cpuOnly": {
+   "parity_ok": false,
+   "max_abs_logit_delta": 0.1195,
+   "max_abs_risk_delta": 0.0061,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": null,
+   "status": "INVALID (parity failed)"
+  },
+  "cpuAndGPU": {
+   "parity_ok": true,
+   "max_abs_logit_delta": 0.0435,
+   "max_abs_risk_delta": 0.00115,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": 29.5
+  },
+  "cpuAndNeuralEngine": {
+   "parity_ok": true,
+   "max_abs_logit_delta": 0.0632,
+   "max_abs_risk_delta": 0.00496,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": 26.7
+  },
+  "all": {
+   "parity_ok": true,
+   "max_abs_logit_delta": 0.0526,
+   "max_abs_risk_delta": 0.00415,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": 30.9
+  }
+ },
+ "torch_risk_20": [
+  0.99532,
+  0.9956,
+  0.99048,
+  0.17016,
+  0.02056,
+  0.25423,
+  0.99505,
+  0.94615,
+  0.98464,
+  0.98869,
+  0.78713,
+  0.95896,
+  0.9867,
+  0.01498,
+  0.80274,
+  0.84009,
+  0.01439,
+  0.99376,
+  0.97805,
+  0.99212
+ ]
+}

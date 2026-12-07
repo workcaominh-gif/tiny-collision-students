@@ -1,0 +1,95 @@
+{
+ "cost": {
+  "params_M": 5.66,
+  "backbone_params_M": 5.25,
+  "gflops_16f_224": 7.4,
+  "note": "GFLOPs = 2 per MAC (torch FlopCounterMode, conv/matmul); one 16-frame 224 px window"
+ },
+ "model": "movinet_a2",
+ "precision": "fp16",
+ "package": "fcw_movinet_a2_fp16.mlpackage",
+ "package_mb": 6.0,
+ "params_M": 5.66,
+ "gflops_per_window_graph": 7.4,
+ "parity_windows": [
+  "test-private_00001_0",
+  "test-private_00509_0",
+  "test-private_01014_0",
+  "test-private_01451_0",
+  "test-private_02036_0",
+  "test-private_02251_0",
+  "test-private_02383_0",
+  "test-private_02513_0",
+  "test-private_02644_0",
+  "test-private_02776_0",
+  "test-private_02908_0",
+  "test-public_00400_0",
+  "test-public_00975_0",
+  "test-public_01481_0",
+  "test-public_01956_0",
+  "test-public_02214_0",
+  "test-public_02361_0",
+  "test-public_02499_0",
+  "test-public_02632_0",
+  "test-public_02767_0"
+ ],
+ "torch_risk": [],
+ "units": {
+  "cpuOnly": {
+   "parity_ok": true,
+   "max_abs_logit_delta": 0.0452,
+   "max_abs_risk_delta": 0.00556,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": 541.9
+  },
+  "cpuAndGPU": {
+   "parity_ok": true,
+   "max_abs_logit_delta": 0.0294,
+   "max_abs_risk_delta": 0.00158,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": 29.4
+  },
+  "cpuAndNeuralEngine": {
+   "parity_ok": false,
+   "max_abs_logit_delta": 0.2197,
+   "max_abs_risk_delta": 0.04543,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": null,
+   "status": "INVALID (parity failed)"
+  },
+  "all": {
+   "parity_ok": false,
+   "max_abs_logit_delta": 0.2197,
+   "max_abs_risk_delta": 0.04543,
+   "same_side_0_90": true,
+   "same_side_0_971": true,
+   "latency_ms_median": null,
+   "status": "INVALID (parity failed)"
+  }
+ },
+ "torch_risk_20": [
+  0.99346,
+  0.92744,
+  0.89562,
+  0.03522,
+  0.06022,
+  0.78433,
+  0.97476,
+  0.98392,
+  0.9476,
+  0.31545,
+  0.03869,
+  0.74737,
+  0.97743,
+  0.01321,
+  0.97652,
+  0.17089,
+  0.01108,
+  0.98925,
+  0.05638,
+  0.97227
+ ]
+}
